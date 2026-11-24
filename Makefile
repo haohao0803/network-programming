@@ -9,6 +9,15 @@ SENDER ?= $(CURDIR)/build/rudp-send
 .PHONY: all check check-probe check-sender check-receiver check-integration check-all clean
 all: build/udp-probe build/rudp-send build/rudp-recv
 
+.PHONY: demo demo-capture
+DEMO_PORT ?= 8765
+demo:
+	@echo 'Open http://127.0.0.1:$(DEMO_PORT)/demo/'
+	$(PYTHON) -m http.server $(DEMO_PORT) --bind 127.0.0.1
+
+demo-capture: build/rudp-send build/rudp-recv
+	RUDP_ADAPTIVE_EVIDENCE='$(CURDIR)/results/demo-replay' $(PYTHON) tests/test_adaptive_transfer.py ./build/rudp-send ./build/rudp-recv AdaptiveTransferTests.test_real_loss
+
 build/rudp-send: src/sender.c src/congestion.c src/congestion.h
 	mkdir -p build
 	$(CC) $(CPPFLAGS) $(CFLAGS) src/sender.c src/congestion.c $(LDFLAGS) -o $@

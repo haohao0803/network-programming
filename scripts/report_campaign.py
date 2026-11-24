@@ -37,6 +37,9 @@ def load_campaign(path):
                 count += 1
                 r.update(task_id=task['id'], campaign_repeat=task['repeat'],
                          seed=task['seed'], raw_jsonl=str(source),
+                         git_commit=metadata.get('git_commit'),
+                         network_note=metadata.get('network_note'),
+                         run_parameters=metadata.get('parameters', {}),
                          sender_binary_sha256=metadata['sender_sha256'],
                          receiver_binary_sha256=metadata['receiver_sha256'])
                 if (directory / 'generator.json').exists():
@@ -87,6 +90,34 @@ def summarize(records):
             'timeouts': sum(bool(r.get('timed_out')) for r in runs),
             '_runs': runs})
     return summary
+
+
+def write_captions(rows, destination, label, campaign_path):
+    lines = [label, '', 'Campaign manifest: ' + str(campaign_path.resolve()),
+             '', 'comparison.png / comparison.pdf']
+    traces = []
+    for index, row in enumerate(rows):
+        runs = row['_runs']
+        ok = [r for r in runs if r['success']]
+        conditions = sorted({r.get('network_note') or 'See run metadata' for r in runs})
+        versions = sorted({r.get('git_commit') or 'unrecorded' for r in runs})
+        group = (f"{row['mode']} / {row['scenario']} / window {row['window']} / "
+                 f"{row['file_bytes']} bytes")
+        source_paths = sorted({r['raw_jsonl'] for r in runs})
+        details = [f"  {len(ok)}/{len(runs)} confirmed, {row['timeouts']} timed out",
+                   '  Revision: ' + ', '.join(versions),
+                   '  Sender binary SHA-256: ' + row['sender_binary_sha256'],
+                   '  Receiver binary SHA-256: ' + row['receiver_binary_sha256'],
+                   '  Conditions: ' + ' | '.join(conditions),
+                   *('  Raw runs: ' + path for path in source_paths)]
+        lines.extend([group, *details, ''])
+        if ok:
+            first = min(ok, key=lambda r: (r['campaign_repeat'], r['task_id']))
+            trace = Path(first['raw_jsonl']).parent / first['parameter_log']
+            traces.extend([f'parameters-{index:02d}.png — {group}', *details,
+                           f"  Selected repetition: {first['campaign_repeat']}, seed {first['seed']}",
+                           '  Raw parameter trace: ' + str(trace), ''])
+    (destination / 'captions.txt').write_text('\n'.join(lines + traces) + '\n', encoding='utf-8')
 
 
 def plots(rows, destination, label):
@@ -183,6 +214,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     plots(rows, a.output, phase)
+    write_captions(rows, a.output, phase, a.campaign)
     print('%s: %d raw records; %d incomplete tasks' % (phase, len(records), len(missing)))
 
 
