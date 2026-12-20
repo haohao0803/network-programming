@@ -2,7 +2,7 @@
 
 **Reliable UDP File Transfer and Weak-Network Performance Evaluation**
 
-[英文讲解视频（1:47）](demo/RUDP_Demo_EN.mp4) · [英文字幕](demo/RUDP_Demo.en.srt) · [交互回放](demo/README.md) · [实验记录](evidence/README.md)
+[交互回放](demo/README.md) · [实验记录](evidence/README.md)
 
 在仓库根目录运行 `make demo`，然后访问 [本地回放](http://127.0.0.1:8765/demo/)。选 First DATA lost，点击 Find timeout 和 Next event 观察超时重传，再点击 Show result 比较哈希。
 
@@ -10,7 +10,7 @@
 
 当前版本整合 haohao0803 的发送端、Clive-111 的接收端、LPCAQ 的自适应参数模块，以及 bushi510 的 Mac 修复和实验工具。支持停止等待、固定滑动窗口、累计 ACK、超时回退重传、乱序缓存、去重、文件保存和零窗口恢复；可用 `--adaptive` 启用自适应 RTT/RTO 与拥塞控制，并记录参数 CSV。
 
-PC 到 Debian VPS 的演示包含直接传输、受控丢包与乱序、暂停恢复。英文版将原始录屏放慢至原速的 5/6，耗时以终端记录为准。视频的三个演示片段从 00:14、00:36、01:06 开始，01:28 起展示独立的 Linux netem 对照实验。
+PC 到 Debian VPS 的演示包含直接传输、受控丢包与乱序、暂停恢复。
 
 12 月本地验证覆盖 43 个场景。11 月的 16 次 Linux netem 预跑均得到一致的文件哈希。计划中的 110 次重复与竞争流量实验未计入结果，实验工具见 [正式实验说明](docs/FORMAL_EXPERIMENTS.md)。
 
