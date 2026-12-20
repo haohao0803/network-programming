@@ -6,8 +6,8 @@
 
 建议的演示顺序：
 
-1. 选「首次 DATA 丢失」，点「定位超时」。指出累计确认位置和 RTO，再点「下一事件」看到重传次数增加。
-2. 点「查看结果」，核对源文件和接收文件 SHA-256。
-3. 选「首次 FIN_ACK 丢失」，展示超时后的 FIN 重发。这个场景只丢一次完成确认，可以恢复。全部完成确认丢失的行为由 `tests/test_transfer.py` 的 `test_all_fin_ack_loss_preserves_saved_file` 单独验证。
+1. 选「First DATA lost」，点「Find timeout」。指出累计确认位置和 RTO，再点「Next event」看到重传次数增加。
+2. 点「Show result」，核对源文件和接收文件 SHA-256。
+3. 选「First FIN_ACK lost」，展示超时后的 FIN 重发。这个场景只丢一次完成确认，可以恢复。全部完成确认丢失的行为由 `tests/test_transfer.py` 的 `test_all_fin_ack_loss_preserves_saved_file` 单独验证。
 
 此处使用本机故障注入的功能验证数据。页面提供逐事件 CSV 和两端输出的原始证据。

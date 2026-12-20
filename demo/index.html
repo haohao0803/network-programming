@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>可靠 UDP · 传输回放</title>
+  <title>Reliable UDP | Trace replay</title>
   <link rel="stylesheet" href="demo.css">
   <script src="demo.js" defer></script>
 </head>
@@ -11,40 +11,40 @@
 <main>
   <header>
     <p class="eyebrow">NETWORK PROGRAMMING / RUDP</p>
-    <h1>一个分片丢失后，<br>文件是怎么传完的？</h1>
-    <p class="intro">回放真实 C 发送端和接收端的本机故障测试。查看累计确认、重传超时和落盘结果。</p>
+    <h1>How does a file arrive<br>after packet loss?</h1>
+    <p class="intro">Replay a local transfer between the C sender and receiver. Follow the acknowledgments, timeouts and final file check.</p>
   </header>
   <section class="console" aria-labelledby="playback">
     <div class="top">
-      <div><p class="eyebrow">TRACE PLAYER</p><h2 id="playback">发送端事件</h2></div>
-      <label>场景<select id="scenario">
-        <option value="drop-type-3">首次 DATA 丢失</option>
-        <option value="drop-type-4">首次 ACK 丢失</option>
-        <option value="drop-type-6">首次 FIN_ACK 丢失</option>
+      <div><p class="eyebrow">TRACE PLAYER</p><h2 id="playback">Sender events</h2></div>
+      <label>Scenario<select id="scenario">
+        <option value="drop-type-3">First DATA lost</option>
+        <option value="drop-type-4">First ACK lost</option>
+        <option value="drop-type-6">First FIN_ACK lost</option>
       </select></label>
     </div>
-    <p id="status" role="status">正在加载测试记录…</p>
+    <p id="status" role="status">Loading the trace…</p>
     <div class="controls">
-      <button id="reset" disabled>回到起点</button>
-      <button id="timeout" disabled>定位超时</button>
-      <button id="next" disabled>下一事件</button>
-      <button id="finish" disabled>查看结果</button>
+      <button id="reset" disabled>Restart</button>
+      <button id="timeout" disabled>Find timeout</button>
+      <button id="next" disabled>Next event</button>
+      <button id="finish" disabled>Show result</button>
     </div>
-    <label class="slider">事件位置<input id="position" type="range" min="0" max="0" value="0" disabled></label>
+    <label class="slider">Event position<input id="position" type="range" min="0" max="0" value="0" disabled></label>
     <div class="metrics">
-      <div><span>累计确认位置</span><strong id="base">—</strong></div>
-      <div><span>重传次数</span><strong id="retries">—</strong></div>
+      <div><span>ACK base</span><strong id="base">—</strong></div>
+      <div><span>Retransmissions</span><strong id="retries">—</strong></div>
       <div><span>RTO · ms</span><strong id="rto">—</strong></div>
-      <div><span>拥塞窗口 · 包</span><strong id="cwnd">—</strong></div>
+      <div><span>Window (packets)</span><strong id="cwnd">—</strong></div>
     </div>
     <p class="event" id="event">—</p>
     <details id="hashes">
-      <summary>验证源文件与接收文件 SHA-256</summary>
-      <dl><dt>源文件</dt><dd id="source">—</dd><dt>接收文件</dt><dd id="target">—</dd></dl>
+      <summary>Compare SHA-256 hashes</summary>
+      <dl><dt>Source</dt><dd id="source">—</dd><dt>Received</dt><dd id="target">—</dd></dl>
     </details>
-    <p class="evidence"><a id="trace">原始 CSV</a> <a id="report">收发和哈希记录</a></p>
+    <p class="evidence"><a id="trace">Raw CSV</a> <a id="report">Transfer log and hashes</a></p>
   </section>
-  <footer>故障由本机测试转发器按规则注入。这些记录用于验证协议行为。</footer>
+  <footer>A local relay injected the selected fault during the recorded test.</footer>
 </main>
 </body>
 </html>

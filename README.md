@@ -1,24 +1,18 @@
 # Network Programming
 
-答辩演示可用 `make demo` 打开仓库自带的真实传输回放。复录、操作顺序和证据位置见 [演示说明](demo/README.md)。交付缺项与最终验收见 [交付检查](docs/HANDOFF.md)。
+**Reliable UDP File Transfer and Weak-Network Performance Evaluation**
 
-《网络编程》期末课程项目，澳门科技大学四人本科小组。
+[英文讲解视频（1:47）](demo/RUDP_Demo_EN.mp4) · [英文字幕](demo/RUDP_Demo.en.srt) · [交互回放](demo/README.md) · [实验记录](evidence/README.md)
 
-**基于 UDP 的可靠文件传输协议设计与弱网性能评估**
-
-Reliable UDP File Transfer and Network Performance Evaluation
+在仓库根目录运行 `make demo`，然后访问 [本地回放](http://127.0.0.1:8765/demo/)。选 First DATA lost，点击 Find timeout 和 Next event 观察超时重传，再点击 Show result 比较哈希。
 
 ## 当前状态
 
-`integration/file-transfer` 整合 haohao0803 的发送端、Clive-111 的接收端、LPCAQ 的自适应参数模块，以及 bushi510 的 Mac 修复和实验工具。支持停止等待、固定滑动窗口、累计 ACK、超时回退重传、乱序缓存、去重、文件保存和零窗口恢复；可用 `--adaptive` 启用自适应 RTT/RTO 与拥塞控制，并记录参数 CSV。
+当前版本整合 haohao0803 的发送端、Clive-111 的接收端、LPCAQ 的自适应参数模块，以及 bushi510 的 Mac 修复和实验工具。支持停止等待、固定滑动窗口、累计 ACK、超时回退重传、乱序缓存、去重、文件保存和零窗口恢复；可用 `--adaptive` 启用自适应 RTT/RTO 与拥塞控制，并记录参数 CSV。
 
-固定及自适应模式已完成本机真实两端验证，Ubuntu/macOS CI 也已通过；范围见 [整合指南](docs/INTEGRATION.md) 和 [自适应集成记录](docs/progress/2026-11-13-adaptive-integration.md)。实际 VPS、跨机器验证、正式弱网/竞争流量实验及最终汇报仍待完成。目标版本继续由组员审阅后再合入 main。
+PC 到 Debian VPS 的演示包含直接传输、受控丢包与乱序、暂停恢复。英文版将原始录屏放慢至原速的 5/6，耗时以终端记录为准。视频的三个演示片段从 00:14、00:36、01:06 开始，01:28 起展示独立的 Linux netem 对照实验。
 
-bushi510 的实验工具已支持固定/自适应模式选择、独立参数日志、按模式分组及相应超时预算，见 [EXPERIMENTS.md](docs/EXPERIMENTS.md)。历史 Mac 实测记录与当前 CI 分别对应各自源码版本，不能代替实际跨机器验证或正式性能实验。
-
-目标申报 1.40 档，最终由老师认定。已收到用户提供的汇报要求截图，落实方式见 [汇报要求记录](docs/PRESENTATION.md)；正式截止时间仍待确认。
-
-**内部截止为 2026-11-17 23:59，时区 Asia/Shanghai，2026-11-18 可演示。** 老师正式截止时间待确认。
+12 月本地验证覆盖 43 个场景。11 月的 16 次 Linux netem 预跑均得到一致的文件哈希。计划中的 110 次重复与竞争流量实验未计入结果，实验工具见 [正式实验说明](docs/FORMAL_EXPERIMENTS.md)。
 
 ## 第一版目标
 

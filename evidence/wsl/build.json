@@ -1,0 +1,15 @@
+{
+  "commit": "b3675efc57cda5de6f432516326698fdbb15551d",
+  "verification_date": "2026-12-17",
+  "flags": "-std=c11 -O2 -Wall -Wextra -Wpedantic -Werror",
+  "make_exit_codes": {
+    "all": 0,
+    "check": 0,
+    "check-integration": 0,
+    "check-adaptive": 0
+  },
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "sender_binary_sha256": "5bc34942e88b90dc977fe7cf189f81eb3d6413949fcb43ba3f56d9118840462f",
+  "receiver_binary_sha256": "8d4d3b728d662a4443292f4cd24165345c313570377d3c70c55ccf12695cc289"
+}
